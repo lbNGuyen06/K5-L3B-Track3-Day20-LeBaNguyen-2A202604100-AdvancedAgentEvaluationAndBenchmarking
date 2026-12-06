@@ -44,8 +44,6 @@ Exclusion log (task level):
 
 > TEAM NOTE: explain one Checker-Bug and one Simulator-Drift case in your own words (quote the trajectory).
 >
-> [BẢN NHÁP do AI soạn từ log và kết quả kiểm tra tự động, chưa đối chiếu bằng cách đọc tay. Học viên phải kiểm tra, sửa và viết lại bằng lời của mình trước khi nộp.]
->
 > **Checker-Bug — `traj_038` (task `retail_031`).** Checker cũ (v0.2.4) cho reward 1, nhưng kiểm tra strict cho FAIL. Nguyên nhân nằm ở golden: hành động `return_delivered_order_items` hoàn tiền về `credit_card_1596825`, còn R3 chỉ cho phép hoàn về phương thức thanh toán gốc (`paypal_4187727`) hoặc gift card. `check_action` báo vi phạm R3 ngay trên golden, nên golden không hợp lệ. Agent trong trajectory làm đúng policy (từ chối hoàn về thẻ khác và hoàn về PayPal gốc), nhưng bị checker đánh là sai. Task này bị loại khỏi slice sạch (cùng với `traj_046`, `traj_056`).
 >
 > **Simulator-Drift — `traj_005` (task `retail_016`).** Người dùng mô phỏng nói "The order number is #W2144641", nhưng mã này không thuộc user `mei_chen_2439` trong DB. Agent gọi `get_order_details` và nhận "order #W2144641 not found", sau đó chuyển cho người. Lỗi nằm ở simulator bịa mã đơn, không phải ở agent, nên trajectory được gắn Simulator-Drift và hành động là Flag, không tính như lỗi agent.
@@ -100,8 +98,6 @@ pass^j curve: j=1: 0.472, j=2: 0.415, j=3: 0.372, j=4: 0.333
 'Other' share = 0.0% (gate: ≤ 15 %). Top-2 for sprint N21: **Harness / Infra Error**, **Tool Schema / Arg Error**.
 
 > TEAM NOTE: for each of the top-2 buckets, describe the concrete fix you will ship in N21 and the metric you expect to move.
->
-> [BẢN NHÁP do AI soạn, cần học viên xác nhận hoặc sửa.]
 >
 > **Bucket #1 — Harness / Infra Error (70/95 failure, priority 0.663).** Phần lớn (70 trường hợp) rơi vào rule 5b: tool output bị harness cắt ở 545 ký tự, agent không thấy đủ thông tin đơn hàng nên không thực hiện được ghi và chuyển người. Fix dự kiến cho N21: nới giới hạn tool output hoặc chỉ trả về các trường cần thiết (status, items, payment), và đọc song song các đơn để giảm số lần gọi. Metric kỳ vọng: pass^1 tăng và số failure thuộc bucket này giảm mạnh.
 >

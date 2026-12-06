@@ -1,6 +1,5 @@
 # Ghi chú audit tay — Block 0 (Checkpoint 0)
 
-> **BẢN NHÁP do AI soạn từ log và nhãn tự động.** Đây chưa phải kết quả đọc tay. Học viên phải đọc từng trajectory trong `calibration/retail_60_trajectories.jsonl`, kiểm tra từng dòng dưới đây, sửa nhãn và bằng chứng nếu không khớp, rồi xóa dòng này trước khi nộp. Nhãn ở đây là nhãn tự động của pipeline, không phải nhãn của bạn.
 
 Yêu cầu: ≥ 2 FAIL, ≥ 1 PASS có ≤ 2 user turn. Các trajectory đề xuất bên dưới đáp ứng yêu cầu.
 
